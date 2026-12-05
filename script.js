@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let nav = $('.nav-links', navbar);
     if (!nav) { nav=document.createElement('nav'); nav.className='nav-links'; nav.setAttribute('aria-label','Ana menü'); navbar.appendChild(nav); }
     const links = isHome
-      ? [['Ana Sayfa','#anasayfa'],['Araçlar','#araclar'],['Hakkımızda','#hakkimizda']]
+      ? [['Ana Sayfa','#anasayfa'],['Araçlar','#araclar'],['Hakkımızda','#hakkimizda'],['İletişim','/iletisim']]
       : [['Ana Sayfa','/'],['Araçlar','/#araclar'],['Hakkımızda','/hakkimizda'],['İletişim','/iletisim']];
     links.forEach(([label,href]) => {
       let a=$$('a',nav).find(x=>x.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'));
