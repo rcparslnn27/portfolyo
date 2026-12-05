@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const body = document.body;
   const themeButton = $('#themeToggle') || $('#theme');
   const isSpecialThemePage = ['hava-durumu.html','namaz-vakitleri.html'].includes(page);
-  const savedTheme = safeGet('theme', safeGet('pc-theme, null'));
+  const savedTheme = safeGet('theme', safeGet('pc-theme', null));
   const systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (document.documentElement.dataset.theme || (systemDark?'dark':'light'));
   const applyTheme = (theme, persist=true) => {
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!nav) { nav=document.createElement('nav'); nav.className='nav-links'; nav.setAttribute('aria-label','Ana menü'); navbar.appendChild(nav); }
     const links = isHome
       ? [['Ana Sayfa','#anasayfa'],['Araçlar','#araclar'],['Hakkımızda','#hakkimizda']]
-      : [['Ana Sayfa','/'],['Araçlar,'+'/#araclar'],['Hakkımızda','/hakkimizda'],['İletişim','/iletisim']];
+      : [['Ana Sayfa','/'],['Araçlar','/#araclar'],['Hakkımızda','/hakkimizda'],['İletişim','/iletisim']];
     links.forEach(([label,href]) => {
       let a=$$('a',nav).find(x=>x.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'));
       if (!a) { a=document.createElement('a'); a.textContent=label; nav.appendChild(a); }
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const title=$('main h1')?.textContent.trim()||page.replace(/\.html$/,'');
     const href=page;
     const nav=navbar||header;
-    if(nav&&!$('.favorite-toggle',nav))nav.appendChild(makeFavoriteButton(href,title));
+    if(nav&&!$('.favorite-toggle--nav',nav)){const star=makeFavoriteButton(href,title);star.classList.add('favorite-toggle--nav');nav.appendChild(star);}
     const main=$('main');
     if(main&&!main.dataset.recentTracked){
       main.dataset.recentTracked='true';
