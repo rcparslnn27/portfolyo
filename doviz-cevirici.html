@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Döviz Hesaplama - PratikCep</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Dark Mode ve Select Uyumluluğu */
+    select option {
+      background-color: var(--card);
+      color: var(--text-main, #333333);
+    }
+    .custom-select {
+      color: var(--text-main, #333333);
+      background-color: var(--bg-secondary, #ffffff);
+    }
+    .kur-detay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kur-kutusu {
+      background: var(--surface);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text);
+      border: 1px solid var(--border-color, #e2e8f0);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">P</span>
+            Pratik<span>Cep</span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html#anasayfa">Ana Sayfa</a>
+            <a href="index.html#araclar">Araçlar</a>
+            <a href="index.html#hakkimizda">Hakkımızda</a>
+        </nav>
+        <button id="themeToggle" class="theme-btn" aria-label="Temayı değiştir"></button>
+    </div>
+  </header>
+
+  <main style="display: flex; align-items: center; justify-content: center; min-height: 80vh; padding: 20px 10px;">
+    <div class="kutu" style="width: 100%; max-width: 600px; background: var(--card); border-radius: 16px; padding: 32px 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+      
+      <div style="margin-bottom: 24px;">
+        <h1 style="font-size: 1.6rem; margin-bottom: 8px; color: var(--text);">Döviz Hesaplama</h1>
+        <p style="color: var(--muted, #666); font-size: 0.95rem;">Güncel referans kur üzerinden anında çeviri yap.</p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label for="miktar" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; color: var(--text);">Miktar</label>
+        <input type="number" id="miktar" value="100" min="0" step="any" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 1rem; background: var(--surface); color: var(--text);">
+      </div>
+
+      <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 24px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 140px;">
+          <label for="kaynak" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; color: var(--text);">Çevrilecek</label>
+          <select id="kaynak" class="custom-select" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 1rem;">
+            <option value="USD">USD - Dolar</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="TRY" selected>TRY - Türk Lirası</option>
+            <option value="GBP">GBP - Sterlin</option>
+            <option value="CAD">CAD - Kanada Doları</option>
+            <option value="CHF">CHF - İsviçre Frangı</option>
+          </select>
+        </div>
+
+        <button class="degistir-btn" id="degistir" title="Birimleri Değiştir" type="button" style="margin-top: 26px; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.1rem; flex-shrink: 0;">⇄</button>
+
+        <div style="flex: 1; min-width: 140px;">
+          <label for="hedef" style="display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; color: var(--text);">Sonuç</label>
+          <select id="hedef" class="custom-select" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 1rem;">
+            <option value="USD" selected>USD - Dolar</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="TRY">TRY - Türk Lirası</option>
+            <option value="GBP">GBP - Sterlin</option>
+            <option value="CAD">CAD - Kanada Doları</option>
+            <option value="CHF">CHF - İsviçre Frangı</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sonuc-kutusu" style="background: var(--surface); padding: 20px; border-radius: 12px; text-align: center; border: 1px solid var(--border);">
+        <div style="font-size: 0.85rem; color: var(--muted, #666); margin-bottom: 4px;">Çeviri Sonucu</div>
+        <div class="sonuc-deger" id="sonucDeger" style="font-size: 1.8rem; font-weight: bold; color: var(--primary, #2563eb);">-</div>
+        
+        <!-- Güncel referans kur -->
+        <div class="kur-detay-grid">
+          <div class="kur-kutusu">
+            <div style="font-size: 0.75rem; font-weight: 600; color: var(--muted, #666);">ALIŞ KURU</div>
+            <div id="alisKuru" style="font-weight: bold; margin-top: 4px; color: var(--text);">-</div>
+          </div>
+          <div class="kur-kutusu">
+            <div style="font-size: 0.75rem; font-weight: 600; color: var(--muted, #666);">SATIŞ KURU</div>
+            <div id="satisKuru" style="font-weight: bold; margin-top: 4px; color: var(--text);">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="durum" style="text-align: center; font-size: 0.85rem; color: var(--muted, #888); margin-top: 16px;">Kurlar yükleniyor...</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">P</span>
+            Pratik<span>Cep</span>
+        </a>
+        <div style="display: flex; gap: 20px; font-size: 13px;">
+            <a href="iletisim.html" style="color: var(--muted); text-decoration: none;">İletişim</a>
+            <a href="gizlilik.html" style="color: var(--muted); text-decoration: none;">Gizlilik Politikası</a>
+        </div>
+        <p>© 2026 PratikCep. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="zero.js"></script>
+</body>
+</html>
