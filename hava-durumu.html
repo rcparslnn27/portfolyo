@@ -135,6 +135,8 @@
   @media (max-width: 420px) {
     #now dl { grid-template-columns: 1fr; }
   }
+  body{background:var(--bg);background-image:radial-gradient(rgba(65,105,225,.08) 1px,transparent 1px);background-size:22px 22px}
+  .theme-icon .icon-sun{display:none}:root[data-theme="dark"] .theme-icon .icon-moon{display:none}:root[data-theme="dark"] .theme-icon .icon-sun{display:block}
 </style>
 </head>
 <body>
@@ -142,7 +144,7 @@
 
 <header>
   <a href="index.html">PratikCep</a>
-  <button id="theme" type="button" aria-label="Temayı değiştir">☾</button>
+  <button id="theme" type="button" aria-label="Temayı değiştir"><svg class="theme-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="icon-moon" d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g class="icon-sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
 </header>
 
 <main>
@@ -212,7 +214,7 @@
   var themeBtn = $('theme');
   function setTheme(t) {
     root.setAttribute('data-theme', t);
-    themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+    themeBtn.innerHTML = `<svg class="theme-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="icon-moon" d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g class="icon-sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>`;
     try { localStorage.setItem('pc-theme', t); } catch (e) {}
   }
   var saved = null;
@@ -330,8 +332,9 @@
       list.style.display = 'block';
       say('');
       try { localStorage.setItem('pc-city', JSON.stringify({ place: place, lat: lat, lon: lon })); } catch (e) {}
-    }).catch(function () {
-      say('Hava durumu alınamadı. İnternet bağlantını kontrol edip tekrar dene.', true);
+    }).catch(function (err) {
+      console.error('[PratikCep Hava Durumu] Forecast API error:', err);
+      say('Hava durumu servisine şu anda ulaşılamıyor. Biraz sonra tekrar dene.', true);
     });
   }
 
