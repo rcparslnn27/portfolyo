@@ -49,10 +49,14 @@ document.addEventListener('DOMContentLoaded', () => {
       ? [['Ana Sayfa','#anasayfa'],['Araçlar','#araclar'],['Hakkımızda','#hakkimizda'],['İletişim','/iletisim']]
       : [['Ana Sayfa','/'],['Araçlar','/#araclar'],['Hakkımızda','/hakkimizda'],['İletişim','/iletisim']];
     links.forEach(([label,href]) => {
-      let a=$$('a',nav).find(x=>x.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'));
+      let a=$('a',nav).find(x=>x.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'));
       if (!a) { a=document.createElement('a'); a.textContent=label; nav.appendChild(a); }
       a.href=href;
     });
+    // İletişim bağlantısı hamburger menüde her sayfada garanti olsun.
+    let contact=$('a',nav).find(x=>x.textContent.trim().toLocaleLowerCase('tr-TR')==='iletişim');
+    if(!contact){contact=document.createElement('a');contact.textContent='İletişim';nav.appendChild(contact);}
+    contact.href='/iletisim';
     let menu=$('.menu-toggle',navbar);
     if (!menu) {
       menu=document.createElement('button'); menu.type='button'; menu.className='menu-toggle';
@@ -66,8 +70,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Her araç sayfasında küçük ve tutarlı ana sayfa bağlantısı.
   if (!isHome && $('main') && !$('.back-home')) {
-    const back=document.createElement('a'); back.className='back-home'; back.href='/';
+    const back=document.createElement('a');
+    back.className='back-home';
+    back.href='/#araclar';
     back.innerHTML='<span aria-hidden="true">←</span><span>Ana menüye dön</span>';
+    back.addEventListener('click', (event) => {
+      // Araç ana sayfadaki karttan açıldıysa tarayıcı geçmişine dön:
+      // Böylece filtre, arama ve tam kaydırma konumu (ör. 5. kart) korunur.
+      let previous=null;
+      try { previous=new URL(document.referrer); } catch (_) {}
+      const cameFromHome=previous && previous.origin===location.origin &&
+        (previous.pathname==='/' || previous.pathname.endsWith('/index.html'));
+      if (cameFromHome && history.length>1) {
+        event.preventDefault();
+        history.back();
+      }
+    });
     $('main').insertBefore(back,$('main').firstChild);
   }
 
