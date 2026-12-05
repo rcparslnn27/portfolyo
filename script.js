@@ -84,4 +84,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Kategori ve arama filtreleri birlikte çalışır.
   filterTools();
+
+  const header=document.querySelector('header');
+  if(header){
+    const navbar=header.querySelector('.navbar')||header;
+    let nav=navbar.querySelector('.nav-links');
+    if(!nav){nav=document.createElement('nav');nav.className='nav-links';nav.setAttribute('aria-label','Ana menü');navbar.appendChild(nav);}
+    [['Ana Sayfa','index.html'],['Araçlar','index.html#araclar'],['Hakkımızda','hakkimizda.html'],['İletişim','iletisim.html']].forEach(([label,href])=>{
+      if(![...nav.querySelectorAll('a')].some(a=>a.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'))){const a=document.createElement('a');a.href=href;a.textContent=label;nav.appendChild(a);}
+    });
+    let toggle=navbar.querySelector('.menu-toggle');
+    if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.className='menu-toggle';toggle.setAttribute('aria-label','Menüyü aç');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';const theme=navbar.querySelector('#themeToggle,#theme');if(theme)navbar.insertBefore(toggle,theme);else navbar.appendChild(toggle);
+      toggle.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');toggle.innerHTML=open?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';});
+      nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');}});
+    }
+  }
+  const page=location.pathname.split('/').pop()||'index.html', main=document.querySelector('main');
+  if(main&&page!=='index.html'&&!main.querySelector('.back-home')){const back=document.createElement('a');back.className='back-home';back.href='index.html';back.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Ana sayfaya dön</span>';main.insertBefore(back,main.firstChild);}
+
 });
