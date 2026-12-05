@@ -102,4 +102,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const page=location.pathname.split('/').pop()||'index.html', main=document.querySelector('main');
   if(main&&page!=='index.html'&&!main.querySelector('.back-home')){const back=document.createElement('a');back.className='back-home';back.href='index.html';back.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Ana sayfaya dön</span>';main.insertBefore(back,main.firstChild);}
 
+
+  // Favoriler ve son kullanılanlar: yalnızca bu tarayıcıda saklanır.
+  if (toolCards.length && document.getElementById('favoriteTools')) {
+    let favorites=[], recent=[];
+    try { favorites=JSON.parse(localStorage.getItem('pc-favorites')||'[]'); recent=JSON.parse(localStorage.getItem('pc-recent')||'[]'); } catch(e) {}
+    toolCards.forEach(card=>{
+      const wrap=document.createElement('div'); wrap.className='tool-card-wrap';
+      card.parentNode.insertBefore(wrap,card); wrap.appendChild(card);
+      const fav=document.createElement('button'); fav.type='button'; fav.className='favorite-toggle';
+      fav.setAttribute('aria-label','Favorilere ekle'); fav.textContent='☆';
+      const href=card.getAttribute('href'), title=card.querySelector('h3')?.textContent?.trim()||href;
+      const paint=()=>{const on=favorites.some(x=>x.href===href);fav.classList.toggle('is-favorite',on);fav.textContent=on?'★':'☆';fav.setAttribute('aria-label',on?'Favorilerden çıkar':'Favorilere ekle');fav.setAttribute('aria-pressed',String(on));};
+      paint(); wrap.appendChild(fav);
+      fav.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const idx=favorites.findIndex(x=>x.href===href);if(idx>=0)favorites.splice(idx,1);else favorites.unshift({href,title});try{localStorage.setItem('pc-favorites',JSON.stringify(favorites));}catch(e){}paint();renderLists();});
+      card.addEventListener('click',()=>{recent=[{href,title},...recent.filter(x=>x.href!==href)].slice(0,8);try{localStorage.setItem('pc-recent',JSON.stringify(recent));}catch(e){}});
+    });
+    const render=(id,items,empty)=>{const el=document.getElementById(id);if(!el)return;el.replaceChildren();if(!items.length){const span=document.createElement('span');span.textContent=empty;el.appendChild(span);return;}items.slice(0,8).forEach(item=>{const a=document.createElement('a');a.href=item.href;a.textContent=item.title;el.appendChild(a);});};
+    function renderLists(){render('favoriteTools',favorites,'Henüz favori aracın yok.');render('recentTools',recent,'Henüz kullanılan araç yok.');}
+    renderLists();
+  }
 });
