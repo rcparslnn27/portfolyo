@@ -244,3 +244,7 @@ body.dark .back-home,html.dark .back-home{background:var(--surface,#241c2d)!impo
 body.dark .favorite-toggle,html.dark .favorite-toggle{background:var(--surface,#241c2d);color:var(--muted,#c2b7c8);border-color:var(--border,rgba(255,255,255,.14))}
 body.dark .favorite-toggle.is-favorite,html.dark .favorite-toggle.is-favorite{color:#e4b64c;border-color:#e4b64c;background:var(--card,#241c2d)}
 @media(max-width:700px){.favorite-toggle--nav{width:32px;height:32px;flex-basis:32px}.tool-card-wrap>.favorite-toggle{right:9px;top:9px}}
+
+/* Hamburger menu visibility override: keep visible on small screens */
+@media screen and (max-width:700px){header.header .navbar>.menu-toggle{display:grid!important;visibility:visible!important;opacity:1!important;position:relative;z-index:100;order:2;flex:0 0 42px;width:42px;height:42px;place-items:center;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px}}
+@media screen and (min-width:701px){header.header .navbar>.menu-toggle{display:none!important}}
