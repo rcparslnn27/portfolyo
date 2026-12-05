@@ -63,6 +63,9 @@ document.addEventListener('DOMContentLoaded', () => {
       menu.setAttribute('aria-label','Menüyü aç'); menu.setAttribute('aria-expanded','false');
       menu.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
       if (themeButton && themeButton.parentElement===navbar) navbar.insertBefore(menu,themeButton); else navbar.appendChild(menu);
+    }
+    if (!menu.dataset.pcBound) {
+      menu.dataset.pcBound='true';
       menu.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');});
       nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');}});
     }
