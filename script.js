@@ -8,10 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const noResults = document.getElementById('noResults');
 
   // Tema tercihini koru; ilk ziyarette sistem tercihini kullan.
-  const savedTheme = localStorage.getItem('theme');
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem('theme') || localStorage.getItem('pc-theme'); } catch (error) { /* storage may be disabled */ }
   const systemPrefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   const applyTheme = (dark) => {
     body.classList.toggle('dark', dark);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     if (themeToggle) {
       themeToggle.innerHTML = `<svg class="theme-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="icon-moon" d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><g class="icon-sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g></svg>`;
       themeToggle.setAttribute('aria-pressed', String(dark));
@@ -23,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   themeToggle?.addEventListener('click', () => {
     const dark = !body.classList.contains('dark');
     applyTheme(dark);
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); localStorage.setItem('pc-theme', dark ? 'dark' : 'light'); } catch (error) { /* theme still works for this page */ }
   });
 
   let activeCategory = 'all';
