@@ -1,91 +1,85 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Dark Mode (Gece/Gündüz Modu) Mantığı
-    const themeToggle = document.getElementById('themeToggle');
-    
-    // Tarayıcı hafızasında kaydedilmiş temayı kontrol et
-    const savedTheme = localStorage.getItem('theme');
-    
-    if (savedTheme === 'dark') {
-        document.body.classList.add('dark');
-        if (themeToggle) themeToggle.textContent = '☀️';
-    } else {
-        if (themeToggle) themeToggle.textContent = '☾';
-    }
+  const body = document.body;
+  const themeToggle = document.getElementById('themeToggle');
+  const searchInput = document.getElementById('searchInput');
+  const searchButton = document.getElementById('searchButton');
+  const categoryButtons = [...document.querySelectorAll('.category-btn')];
+  const toolCards = [...document.querySelectorAll('.tool-card')];
+  const noResults = document.getElementById('noResults');
 
+  // Tema tercihini koru; ilk ziyarette sistem tercihini kullan.
+  const savedTheme = localStorage.getItem('theme');
+  const systemPrefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  const applyTheme = (dark) => {
+    body.classList.toggle('dark', dark);
     if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark');
-            
-            if (document.body.classList.contains('dark')) {
-                themeToggle.textContent = '☀️';
-                localStorage.setItem('theme', 'dark');
-            } else {
-                themeToggle.textContent = '☾';
-                localStorage.setItem('theme', 'light');
-            }
-        });
+      themeToggle.textContent = dark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-label', dark ? 'Açık temaya geç' : 'Koyu temaya geç');
     }
+  };
+  applyTheme(savedTheme ? savedTheme === 'dark' : Boolean(systemPrefersDark));
 
-    // 2. Arama ve Kategori Filtreleme Mantığı
-    const searchInput = document.getElementById('searchInput');
-    const searchButton = document.getElementById('searchButton');
-    const categoryBtns = document.querySelectorAll('.category-btn');
-    const toolCards = document.querySelectorAll('.tool-card');
-    const noResults = document.getElementById('noResults');
+  themeToggle?.addEventListener('click', () => {
+    const dark = !body.classList.contains('dark');
+    applyTheme(dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  });
 
-    if (categoryBtns.length > 0 && toolCards.length > 0) {
-        categoryBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                categoryBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                
-                const category = btn.getAttribute('data-category');
-                filterTools(category, searchInput ? searchInput.value : '');
-            });
-        });
+  let activeCategory = 'all';
+  const normalize = (value) => value
+    .toLocaleLowerCase('tr-TR')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
 
-        function filterTools(category, query) {
-            let visibleCount = 0;
-            query = query.toLowerCase().trim();
+  const filterTools = () => {
+    const query = normalize(searchInput?.value || '');
+    let visibleCount = 0;
 
-            toolCards.forEach(card => {
-                const cardCategory = card.getAttribute('data-category');
-                const cardName = card.getAttribute('data-name') || '';
-                const cardTitle = card.querySelector('h3').textContent.toLowerCase();
-                const cardDesc = card.querySelector('p').textContent.toLowerCase();
+    toolCards.forEach((card) => {
+      const category = card.dataset.category || '';
+      const title = card.querySelector('h3')?.textContent || '';
+      const description = card.querySelector('p')?.textContent || '';
+      const keywords = card.dataset.name || '';
+      const searchable = normalize([title, description, keywords].join(' '));
+      const matchesCategory = activeCategory === 'all' || category === activeCategory;
+      const matchesQuery = !query || searchable.includes(query);
+      const visible = matchesCategory && matchesQuery;
 
-                const matchesCategory = category === 'all' || cardCategory === category;
-                const matchesQuery = cardName.includes(query) || cardTitle.includes(query) || cardDesc.includes(query);
+      card.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
 
-                if (matchesCategory && matchesQuery) {
-                    card.style.display = 'block';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+    if (noResults) noResults.hidden = visibleCount !== 0;
+  };
 
-            if (noResults) {
-                if (visibleCount === 0) {
-                    noResults.hidden = false;
-                } else {
-                    noResults.hidden = true;
-                }
-            }
-        }
+  categoryButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.category || 'all';
+      categoryButtons.forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle('active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+      filterTools();
+    });
+  });
 
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
-                filterTools(activeCategory, e.target.value);
-            });
-        }
-
-        if (searchButton && searchInput) {
-            searchButton.addEventListener('click', () => {
-                const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
-                filterTools(activeCategory, searchInput.value);
-            });
-        }
+  searchInput?.addEventListener('input', filterTools);
+  searchButton?.addEventListener('click', filterTools);
+  searchInput?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      filterTools();
+      document.getElementById('araclar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    if (event.key === 'Escape') {
+      searchInput.value = '';
+      filterTools();
+    }
+  });
+
+  // Kategori ve arama filtreleri birlikte çalışır.
+  filterTools();
 });

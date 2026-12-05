@@ -4,8 +4,8 @@
   "description": "Ücretsiz online hesaplama ve dijital araçlar",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4169e1",
+  "background_color": "#261638",
+  "theme_color": "#261638",
   "lang": "tr",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
