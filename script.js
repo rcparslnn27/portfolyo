@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     ordered.forEach(([label]) => {
       const link = [...sharedNav.querySelectorAll('a')].find(a => a.textContent.trim() === label);
-      if (link) nav.appendChild(link);
+      if (link) sharedNav.appendChild(link);
     });
   }
   let footer = document.querySelector('footer');
