@@ -4,12 +4,12 @@
   --peach:#ffe4c4;--stone:#cdc5bf;--mist:#eee9e9;--cream:#ffebcd;
   --ink:#241d2d;--muted:#746d78;--paper:rgba(255,251,246,.91);
   --line:rgba(65,48,67,.12);--shadow:0 18px 55px rgba(38,22,56,.12);
-  --glass:rgba(255,250,244,.84);
+  --glass:rgba(255,250,244,.84);\n  /* Existing tool pages use these shared theme tokens. */\n  --primary:var(--blue);--primary-light:#eee5fa;--background:#eee9e9;--surface:#f7f2ee;--text:var(--ink);--muted:#746d78;--border:var(--line);--card:#fffaf5;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:transparent;min-width:320px;overflow-x:hidden;isolation:isolate}
-body.dark{color:#f7f1f7;background:transparent;--paper:rgba(31,24,39,.94);--glass:rgba(36,28,45,.88);--line:rgba(255,255,255,.12);--muted:#c2b7c8;--shadow:0 18px 55px rgba(0,0,0,.28);color-scheme:dark}
+body.dark{color:#f7f1f7;background:transparent;--paper:rgba(31,24,39,.94);--glass:rgba(36,28,45,.88);--line:rgba(255,255,255,.12);--muted:#c2b7c8;--primary:#7893ff;--primary-light:#352747;--background:#17121f;--surface:#241c2d;--text:#f7f1f7;--border:var(--line);--card:#241c2d;--shadow:0 18px 55px rgba(0,0,0,.28);color-scheme:dark}
 a{color:inherit}
 button,input{font:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(65,105,225,.55);outline-offset:3px}
