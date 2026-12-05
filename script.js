@@ -101,7 +101,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   const page=location.pathname.split('/').pop()||'index.html', main=document.querySelector('main');
-  if(main&&page!=='index.html'&&!main.querySelector('.back-home')){const back=document.createElement('a');back.className='back-home';back.href='index.html';back.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Ana sayfaya dön</span>';main.insertBefore(back,main.firstChild);}
+  if(main&&page!=='index.html'&&!main.querySelector('.back-home')){const back=document.createElement('a');back.className='back-home';back.href='/';back.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Ana sayfaya dön</span>';main.insertBefore(back,main.firstChild);}
+  // Sayfalar arasında ortak menü sırası ve footer bağlantılarını tamamla.
+  if (nav) {
+    const ordered = [['Ana Sayfa','/'],['Araçlar','/#araclar'],['Hakkımızda','/hakkimizda'],['İletişim','/iletisim']];
+    ordered.forEach(([label, href]) => {
+      let link = [...nav.querySelectorAll('a')].find(a => a.textContent.trim() === label);
+      if (!link) { link = document.createElement('a'); link.textContent = label; nav.appendChild(link); }
+      link.setAttribute('href', href);
+    });
+    ordered.forEach(([label]) => {
+      const link = [...nav.querySelectorAll('a')].find(a => a.textContent.trim() === label);
+      if (link) nav.appendChild(link);
+    });
+  }
+  let footer = document.querySelector('footer');
+  if (!footer) { footer = document.createElement('footer'); document.body.appendChild(footer); }
+  const footerNav = document.createElement('nav');
+  footerNav.className = 'site-footer-links';
+  footerNav.setAttribute('aria-label', 'Alt menü');
+  [['İletişim','/iletisim'],['Kullanım Şartları','/kullanim-sartlari'],['Gizlilik Politikası','/gizlilik'],['Hakkımızda','/hakkimizda']].forEach(([label,href]) => {
+    if (![...footer.querySelectorAll('a')].some(a => a.textContent.trim() === label)) {
+      const link=document.createElement('a'); link.href=href; link.textContent=label; footerNav.appendChild(link);
+    }
+  });
+  if (footerNav.childElementCount) footer.appendChild(footerNav);
 
 
   // Favoriler ve son kullanılanlar: yalnızca bu tarayıcıda saklanır.
