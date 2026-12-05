@@ -4,7 +4,9 @@
   --peach:#ffe4c4;--stone:#cdc5bf;--mist:#eee9e9;--cream:#ffebcd;
   --ink:#241d2d;--muted:#746d78;--paper:rgba(255,251,246,.91);
   --line:rgba(65,48,67,.12);--shadow:0 18px 55px rgba(38,22,56,.12);
-  --glass:rgba(255,250,244,.84);\n  /* Existing tool pages use these shared theme tokens. */\n  --primary:var(--blue);--primary-light:#eee5fa;--background:#eee9e9;--surface:#f7f2ee;--text:var(--ink);--muted:#746d78;--border:var(--line);--card:#fffaf5;
+  --glass:rgba(255,250,244,.84);
+  /* Existing tool pages use these shared theme tokens. */
+  --primary:var(--blue);--primary-light:#eee5fa;--background:#eee9e9;--surface:#f7f2ee;--text:var(--ink);--muted:#746d78;--border:var(--line);--card:#fffaf5;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
