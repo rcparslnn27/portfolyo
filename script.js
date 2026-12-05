@@ -39,57 +39,67 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('storage', syncSpecialTheme);
   }
 
-  // Ana menü bağlantıları ve mobil menü.
-  const header = $('header');
-  const navbar = header && ($('.navbar', header) || header);
-  if (navbar) {
-    let nav = $('.nav-links', navbar);
-    if (!nav) { nav=document.createElement('nav'); nav.className='nav-links'; nav.setAttribute('aria-label','Ana menü'); navbar.appendChild(nav); }
-    const links = isHome
-      ? [['Ana Sayfa','#anasayfa'],['Araçlar','#araclar'],['Hakkımızda','#hakkimizda'],['İletişim','/iletisim']]
-      : [['Ana Sayfa','/'],['Araçlar','/#araclar'],['Hakkımızda','/hakkimizda'],['İletişim','/iletisim']];
-    links.forEach(([label,href]) => {
-      let a=$('a',nav).find(x=>x.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'));
-      if (!a) { a=document.createElement('a'); a.textContent=label; nav.appendChild(a); }
-      a.href=href;
+  // Tüm araç sayfalarında ortak başlık ve çalışan mobil hamburger menü.
+  let header=$('header');
+  if(!header){
+    header=document.createElement('header');
+    header.className='header';
+    const navWrap=document.createElement('div');
+    navWrap.className='container navbar';
+    const logo=document.createElement('a');
+    logo.className='logo'; logo.href='/'; logo.setAttribute('aria-label','PratikCep ana sayfa');
+    logo.innerHTML='<span class="logo-icon">P</span>Pratik<span>Cep</span>';
+    navWrap.appendChild(logo);
+    header.appendChild(navWrap);
+    body.insertBefore(header,body.firstChild);
+  }
+  let navbar=$('.navbar',header);
+  if(!navbar){
+    navbar=document.createElement('div');
+    navbar.className='container navbar';
+    while(header.firstChild) navbar.appendChild(header.firstChild);
+    header.appendChild(navbar);
+  }
+  let nav=$('.nav-links',navbar);
+  if(!nav){nav=document.createElement('nav');nav.className='nav-links';nav.setAttribute('aria-label','Ana menü');navbar.appendChild(nav);}
+  const links=isHome
+    ? [['Ana Sayfa','#anasayfa'],['Araçlar','#araclar'],['Hakkımızda','#hakkimizda'],['İletişim','/iletisim']]
+    : [['Ana Sayfa','/#anasayfa'],['Araçlar','/#araclar'],['Hakkımızda','/hakkimizda'],['İletişim','/iletisim']];
+  links.forEach(([label,href])=>{
+    let a=$$('a',nav).find(x=>x.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'));
+    if(!a){a=document.createElement('a');a.textContent=label;nav.appendChild(a);}
+    a.href=href;
+  });
+  let menu=$('.menu-toggle',navbar);
+  if(!menu){
+    menu=document.createElement('button');menu.type='button';menu.className='menu-toggle';
+    menu.setAttribute('aria-label','Menüyü aç');menu.setAttribute('aria-expanded','false');
+    menu.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+    const themeControl=$('#themeToggle')||$('#theme');
+    if(themeControl&&themeControl.parentElement===navbar)navbar.insertBefore(menu,themeControl);
+    else navbar.appendChild(menu);
+  }
+  if(!menu.dataset.pcBound){
+    menu.dataset.pcBound='true';
+    menu.addEventListener('click',()=>{
+      const open=nav.classList.toggle('is-open');
+      menu.setAttribute('aria-expanded',String(open));
+      menu.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');
     });
-    // İletişim bağlantısı hamburger menüde her sayfada garanti olsun.
-    let contact=$('a',nav).find(x=>x.textContent.trim().toLocaleLowerCase('tr-TR')==='iletişim');
-    if(!contact){contact=document.createElement('a');contact.textContent='İletişim';nav.appendChild(contact);}
-    contact.href='/iletisim';
-    let menu=$('.menu-toggle',navbar);
-    if (!menu) {
-      menu=document.createElement('button'); menu.type='button'; menu.className='menu-toggle';
-      menu.setAttribute('aria-label','Menüyü aç'); menu.setAttribute('aria-expanded','false');
-      menu.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
-      if (themeButton && themeButton.parentElement===navbar) navbar.insertBefore(menu,themeButton); else navbar.appendChild(menu);
-    }
-    if (!menu.dataset.pcBound) {
-      menu.dataset.pcBound='true';
-      menu.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');});
-      nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');}});
-    }
+    nav.addEventListener('click',e=>{
+      if(e.target.closest('a')){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');}
+    });
   }
 
-  // Her araç sayfasında küçük ve tutarlı ana sayfa bağlantısı.
-  if (!isHome && $('main') && !$('.back-home')) {
+  // Her araçta görünür, doğrudan ana sayfaya dönen bağlantı.
+  if(!isHome&&!$('.back-home')){
     const back=document.createElement('a');
     back.className='back-home';
     back.href='/#araclar';
-    back.innerHTML='<span aria-hidden="true">←</span><span>Ana menüye dön</span>';
-    back.addEventListener('click', (event) => {
-      // Araç ana sayfadaki karttan açıldıysa tarayıcı geçmişine dön:
-      // Böylece filtre, arama ve tam kaydırma konumu (ör. 5. kart) korunur.
-      let previous=null;
-      try { previous=new URL(document.referrer); } catch (_) {}
-      const cameFromHome=previous && previous.origin===location.origin &&
-        (previous.pathname==='/' || previous.pathname.endsWith('/index.html'));
-      if (cameFromHome && history.length>1) {
-        event.preventDefault();
-        history.back();
-      }
-    });
-    $('main').insertBefore(back,$('main').firstChild);
+    back.innerHTML='<span aria-hidden="true">←</span><span>Ana sayfaya dön</span>';
+    const target=$('main')||$('.kutu')||$('.calculator-card')||$('.container:not(.navbar)');
+    if(target)target.insertBefore(back,target.firstChild);
+    else body.insertBefore(back,header.nextSibling);
   }
 
   // Favori verisi tüm araç sayfalarında ortak.
