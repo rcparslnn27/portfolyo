@@ -49,7 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const matchesQuery = !query || searchable.includes(query);
       const visible = matchesCategory && matchesQuery;
 
-      card.hidden = !visible;
+      const wrapper = card.closest('.tool-card-wrap');
+      if (wrapper) wrapper.hidden = !visible; else card.hidden = !visible;
       if (visible) visibleCount += 1;
     });
 
