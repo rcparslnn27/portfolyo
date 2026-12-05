@@ -45,72 +45,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Video arka plan stilleri -->
-    <style>
-        #bg-video {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: -2;
-            pointer-events: none;
-        }
-
-        .video-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 15, 30, 0.48);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        body {
-            position: relative;
-            isolation: isolate;
-        }
-
-        /* İçeriklerin video üzerinde kalması */
-        header, main, footer {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Video yüklenemezse normal arka plan */
-        @media (prefers-reduced-motion: reduce) {
-            #bg-video {
-                display: none;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
-<!-- VİDEO ARKA PLAN -->
-<video autoplay muted loop playsinline preload="auto" id="bg-video"
-       aria-hidden="true">
-    <source src="background.mp4" type="video/mp4">
-</video>
-
-<!-- Videonun üzerine okunabilirlik katmanı -->
-<div class="video-overlay" aria-hidden="true"></div>
-
-<!-- Arka Plan Bilgi Efekti -->
-<div class="bg-symbols" aria-hidden="true">
-    <span>E=mc²</span>
-    <span>∫f(x)dx</span>
-    <span>H₂O</span>
-    <span>{ }</span>
-    <span>π</span>
-    <span>&lt;/&gt;</span>
-    <span>∑</span>
-    <span>CO₂</span>
-    <span>sin(x)</span>
-    <span>9.8m/s²</span>
-    <span>[ ]</span>
-    <span>NaCl</span>
-</div>
+<div class="ambient-bg" aria-hidden="true"></div>
 
 <header class="header">
     <div class="container navbar">
@@ -134,7 +73,7 @@
 <main>
     <section class="hero" id="anasayfa">
         <div class="container hero-content">
-            <span class="hero-badge">✦ Ücretsiz online hesaplama ve dijital araçlar</span>
+            <span class="hero-badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 13 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> Ücretsiz online hesaplama ve dijital araçlar</span>
 
             <h1>
                 İhtiyacın olan her şey
@@ -200,13 +139,13 @@
             </a>
 
             <a href="namaz-vakitleri.html" class="tool-card" data-category="gunluk" data-name="namaz vakitleri ezan imsak">
-                <div class="tool-icon green">☽</div>
+                <div class="tool-icon green"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/><path d="M12 21v-3m-4 3h8"/></svg></div>
                 <h3>Namaz Vakitleri</h3>
                 <p>Şehrine göre günlük vakitler ve sıradaki vakte kalan süre.</p>
                 <span class="tool-link">Aracı kullan →</span>
             </a>
 
-            <a href="zero.html" class="tool-card" data-category="hesaplama" data-name="döviz çevirici canlı kur dolar euro">
+            <a href="doviz-cevirici.html" class="tool-card" data-category="hesaplama" data-name="döviz çevirici canlı kur dolar euro">
                 <div class="tool-icon green">💱</div>
                 <h3>Döviz Çevirici</h3>
                 <p>Canlı kurlar üzerinden anlık döviz hesaplaması yap.</p>
@@ -235,7 +174,7 @@
             </a>
 
             <a href="qr-kod.html" class="tool-card" data-category="gunluk" data-name="qr kod oluşturucu">
-                <div class="tool-icon pink">▦</div>
+                <div class="tool-icon pink"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg></div>
                 <h3>QR Kod Oluşturucu</h3>
                 <p>Metinlerini ve bağlantılarını QR koda dönüştür.</p>
                 <span class="tool-link">Aracı kullan →</span>
