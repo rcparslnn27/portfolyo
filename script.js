@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let nav=navbar.querySelector('.nav-links');
     if(!nav){nav=document.createElement('nav');nav.className='nav-links';nav.setAttribute('aria-label','Ana menü');navbar.appendChild(nav);}
     [['Ana Sayfa','index.html'],['Araçlar','index.html#araclar'],['Hakkımızda','hakkimizda.html'],['İletişim','iletisim.html']].forEach(([label,href])=>{
-      if(![...nav.querySelectorAll('a')].some(a=>a.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'))){const a=document.createElement('a');a.href=href;a.textContent=label;nav.appendChild(a);}
+      if(![...sharedNav.querySelectorAll('a')].some(a=>a.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'))){const a=document.createElement('a');a.href=href;a.textContent=label;nav.appendChild(a);}
     });
     let toggle=navbar.querySelector('.menu-toggle');
     if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.className='menu-toggle';toggle.setAttribute('aria-label','Menüyü aç');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';const theme=navbar.querySelector('#themeToggle,#theme');if(theme)navbar.insertBefore(toggle,theme);else navbar.appendChild(toggle);
@@ -103,11 +103,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const page=location.pathname.split('/').pop()||'index.html', main=document.querySelector('main');
   if(main&&page!=='index.html'&&!main.querySelector('.back-home')){const back=document.createElement('a');back.className='back-home';back.href='/';back.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Ana sayfaya dön</span>';main.insertBefore(back,main.firstChild);}
   // Sayfalar arasında ortak menü sırası ve footer bağlantılarını tamamla.
-  if (nav) {
+  const sharedNav = document.querySelector('header .nav-links');
+  if (sharedNav) {
     const ordered = [['Ana Sayfa','/'],['Araçlar','/#araclar'],['Hakkımızda','/hakkimizda'],['İletişim','/iletisim']];
     ordered.forEach(([label, href]) => {
       let link = [...nav.querySelectorAll('a')].find(a => a.textContent.trim() === label);
-      if (!link) { link = document.createElement('a'); link.textContent = label; nav.appendChild(link); }
+      if (!link) { link = document.createElement('a'); link.textContent = label; sharedNav.appendChild(link); }
       link.setAttribute('href', href);
     });
     ordered.forEach(([label]) => {
