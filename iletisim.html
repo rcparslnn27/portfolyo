@@ -89,6 +89,7 @@
             }
         }
     </style>
+  <link rel="stylesheet" href="pratikcep-ui.css">
 </head>
 <body>
 
@@ -134,24 +135,15 @@
                 </div>
             </div>
 
-            <form class="contact-form" onsubmit="event.preventDefault(); alert('Mesajınız başarıyla iletildi!'); this.reset();">
-                <div class="form-group">
-                    <label for="name">Adınız Soyadınız</label>
-                    <input type="text" id="name" required placeholder="Örn: Ahmet Yılmaz">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">E-Posta Adresiniz</label>
-                    <input type="email" id="email" required placeholder="ornek@mail.com">
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Mesajınız</label>
-                    <textarea id="message" rows="5" required placeholder="Mesajınızı buraya yazabilirsiniz..."></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">Mesajı Gönder</button>
-            </form>
+            <form class="contact-form pc-contact-form" id="pcContactForm">
+<input type="hidden" name="access_key" value="7cb7be5d-e741-45ca-917a-0f67a70d7f1f">
+<input type="hidden" name="subject" value="PratikCep iletişim formundan yeni mesaj">
+<input type="hidden" name="from_name" value="PratikCep Web Sitesi">
+<div class="form-group"><label for="name">Adınız Soyadınız</label><input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Adınızı ve soyadınızı yazın"></div>
+<div class="form-group"><label for="email">E-posta adresiniz</label><input type="email" id="email" name="email" autocomplete="email" required maxlength="160" placeholder="ornek@mail.com"></div>
+<div class="form-group"><label for="topic">Konu</label><select id="topic" name="subject_detail" required><option value="" selected disabled>Konu seçin</option><option>Genel soru</option><option>Hata bildirimi</option><option>Yeni araç önerisi</option><option>İş birliği</option><option>Diğer</option></select></div>
+<div class="form-group"><label for="message">Mesajınız</label><textarea id="message" name="message" rows="6" required minlength="10" maxlength="3000" placeholder="Bize iletmek istediğiniz konuyu açıklayın..."></textarea><small>En fazla 3000 karakter.</small></div>
+<button type="submit" class="submit-btn" id="pcContactSubmit">Mesajı gönder</button><p id="pcContactStatus" class="pc-contact-status" role="status" aria-live="polite"></p></form>
         </div>
     </div>
 </main>
@@ -167,5 +159,10 @@
 </footer>
 
 <script src="script.js"></script>
+  <script src="pratikcep-ui.js" defer></script>
+<style>.pc-contact-form{padding:clamp(20px,4vw,32px);background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}.pc-contact-form .form-group{margin-bottom:18px}.pc-contact-form label{display:block;margin-bottom:8px;font-weight:700;color:var(--text)}.pc-contact-form input,.pc-contact-form textarea,.pc-contact-form select{width:100%;min-height:48px;padding:13px 14px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font:inherit}.pc-contact-form textarea{resize:vertical;min-height:140px}.pc-contact-form small{display:block;margin-top:6px;color:var(--muted)}.pc-contact-form .submit-btn{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--primary);color:white;font-weight:800;cursor:pointer}.pc-contact-form .submit-btn:disabled{opacity:.65;cursor:wait}.pc-contact-status{margin-top:14px;font-size:.92rem;line-height:1.5}.pc-contact-status[data-state=success]{color:#16834a}.pc-contact-status[data-state=error]{color:#c0392b}</style>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{const form=document.getElementById("pcContactForm"),button=document.getElementById("pcContactSubmit"),status=document.getElementById("pcContactStatus");if(!form)return;form.addEventListener("submit",async event=>{event.preventDefault();if(!form.reportValidity())return;button.disabled=true;button.textContent="Gönderiliyor…";status.textContent="Mesajınız iletiliyor.";status.dataset.state="pending";try{const response=await fetch("https://api.web3forms.com/submit",{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"}});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||"Gönderim başarısız.");form.reset();status.textContent="Mesajınız başarıyla gönderildi. Bize ulaştığınız için teşekkür ederiz.";status.dataset.state="success";}catch(error){console.error("[PratikCep iletişim]",error);status.textContent="Mesaj gönderilemedi. Lütfen tekrar deneyin.";status.dataset.state="error";}finally{button.disabled=false;button.textContent="Mesajı gönder";}});});
+</script>
 </body>
 </html>
