@@ -1,171 +1,44 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="PratikCep İletişim - Görüş, öneri ve destek talepleriniz için bize ulaşın.">
-    <title>İletişim - PratikCep</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        .contact-container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 40px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-        }
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-top: 30px;
-        }
-        .contact-info-card {
-            padding: 20px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            margin-bottom: 15px;
-        }
-        .contact-info-card h4 {
-            font-size: 15px;
-            margin-bottom: 6px;
-            color: var(--primary);
-        }
-        .contact-info-card p, .contact-info-card a {
-            font-size: 14px;
-            color: var(--muted);
-            text-decoration: none;
-            word-break: break-word;
-        }
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .form-group label {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text);
-        }
-        .form-group input, .form-group textarea {
-            padding: 12px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--surface);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: var(--primary);
-        }
-        .submit-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 10px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        .submit-btn:hover {
-            opacity: 0.9;
-        }
-        @media (max-width: 768px) {
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-<body>
-
-<header class="header">
-    <div class="container navbar">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">P</span>
-            Pratik<span>Cep</span>
-        </a>
-
-        <nav class="nav-links">
-            <a href="index.html">Ana Sayfa</a>
-            <a href="index.html#araclar">Araçlar</a>
-            <a href="gizlilik.html">Gizlilik Politikası</a>
-        </nav>
-
-        <button id="themeToggle" class="theme-btn" aria-label="Temayı değiştir">
-            ☾
-        </button>
-    </div>
-</header>
-
-<main class="container">
-    <div class="contact-container tool-container">
-        <h2>Bize Ulaşın</h2>
-        <p style="color: var(--muted); margin-top: 8px; font-size: 14px;">Görüşleriniz, önerileriniz veya bildirmek istediğiniz hatalar için aşağıdaki kanalları kullanabilirsiniz.</p>
-
-        <div class="contact-grid">
-            <div>
-                <div class="contact-info-card">
-                    <h4>📧 E-Posta</h4>
-                    <p><a href="mailto:iletisim@pratikcep.com.tr">iletisim@pratikcep.com.tr</a></p>
-                </div>
-
-                <div class="contact-info-card">
-                    <h4>🌐 İnternet Sitesi</h4>
-                    <p><a href="https://pratikcep.com.tr" target="_blank">pratikcep.com.tr</a></p>
-                </div>
-
-                <div class="contact-info-card">
-                    <h4>⚡ Destek & Öneriler</h4>
-                    <p>Yeni araç istekleriniz veya geliştirmeler için mesaj göndermekten çekinmeyin.</p>
-                </div>
-            </div>
-
-            <form class="contact-form" onsubmit="event.preventDefault(); alert('Mesajınız başarıyla iletildi!'); this.reset();">
-                <div class="form-group">
-                    <label for="name">Adınız Soyadınız</label>
-                    <input type="text" id="name" required placeholder="Örn: Ahmet Yılmaz">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">E-Posta Adresiniz</label>
-                    <input type="email" id="email" required placeholder="ornek@mail.com">
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Mesajınız</label>
-                    <textarea id="message" rows="5" required placeholder="Mesajınızı buraya yazabilirsiniz..."></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">Mesajı Gönder</button>
-            </form>
-        </div>
-    </div>
-</main>
-
-<footer class="footer">
-    <div class="container footer-content">
-        <a href="index.html" class="logo">
-            <span class="logo-icon">P</span>
-            Pratik<span>Cep</span>
-        </a>
-        <p>© 2026 PratikCep. Tüm hakları saklıdır.</p>
-    </div>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PratikCep ile iletişime geçin. Görüş, öneri ve destek taleplerinizi bize gönderin."><title>İletişim - PratikCep</title>
+<link rel="stylesheet" href="style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.contact-shell{max-width:980px;margin:34px auto 70px;padding:clamp(22px,4vw,42px);background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
+.contact-intro{max-width:650px;margin-bottom:28px}.contact-intro h1{font-size:clamp(30px,5vw,42px);letter-spacing:-1.4px;color:var(--text)}
+.contact-intro p{margin-top:10px;color:var(--muted);line-height:1.75}.contact-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+.contact-aside{padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--border)}.contact-aside h2{font-size:18px;color:var(--text);margin-bottom:10px}
+.contact-aside p{color:var(--muted);font-size:14px;line-height:1.75}.contact-detail{padding:15px 0;border-bottom:1px solid var(--border)}.contact-detail:last-child{border:0}
+.contact-detail strong{display:block;color:var(--text);font-size:13px;margin-bottom:5px}.contact-detail a{color:var(--primary);text-decoration:none;overflow-wrap:anywhere}
+.contact-form{display:grid;gap:16px}.field{display:grid;gap:7px}.field label{font-size:13px;font-weight:700;color:var(--text)}
+.field input,.field select,.field textarea{width:100%;min-width:0;padding:14px 15px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
+.field textarea{min-height:150px;resize:vertical;line-height:1.6}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(65,105,225,.18);border-color:var(--primary)}
+.contact-submit{min-height:50px;border:0;border-radius:13px;background:var(--primary);color:#fff;font-weight:800;cursor:pointer}.contact-submit:disabled{opacity:.65;cursor:wait}
+.form-status{min-height:22px;color:var(--muted);font-size:13px;line-height:1.5}.form-status.success{color:#16834b}.form-status.error{color:#dc3636}
+.hp-field{position:absolute!important;left:-5000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:720px){.contact-layout{grid-template-columns:1fr}.contact-shell{margin:20px auto 44px;padding:20px;border-radius:18px}}
+</style></head><body>
+<header class="header"><div class="container navbar"><a href="index.html" class="logo" aria-label="PratikCep ana sayfa"><span class="logo-icon">P</span>Pratik<span>Cep</span></a>
+<nav class="nav-links" aria-label="Ana menü"><a href="index.html">Ana Sayfa</a><a href="index.html#araclar">Araçlar</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html" aria-current="page">İletişim</a></nav>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="Temayı değiştir"></button></div></header>
+<main class="container"><section class="contact-shell"><div class="contact-intro"><h1>Bizimle iletişime geç</h1>
+<p>Bir önerin, karşılaştığın bir sorun ya da eklenmesini istediğin bir araç mı var? Mesajını gönder; sana ulaşabileceğimiz e-posta adresini de eklemeyi unutma.</p></div>
+<div class="contact-layout"><aside class="contact-aside"><h2>PratikCep destek</h2><p>Mesajlarını dikkatle inceliyoruz. Destek taleplerinde yaşadığın sorunu ve kullandığın aracı kısaca belirtmen çözümü hızlandırır.</p>
+<div class="contact-detail"><strong>E-posta</strong><a href="mailto:iletisim@pratikcep.com.tr">iletisim@pratikcep.com.tr</a></div><div class="contact-detail"><strong>Web sitesi</strong><a href="https://pratikcep.com.tr">pratikcep.com.tr</a></div></aside>
+<form id="contactForm" class="contact-form"><input type="hidden" name="access_key" value="7cb7be5d-e741-45ca-917a-0f67a70d7f1f">
+<input type="hidden" name="subject" value="PratikCep iletişim formu"><input type="hidden" name="from_name" value="PratikCep web sitesi">
+<div class="hp-field" aria-hidden="true"><label>Bu alanı boş bırakın<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<div class="field"><label for="contactName">Ad Soyad</label><input id="contactName" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Adınız ve soyadınız" required></div>
+<div class="field"><label for="contactEmail">E-posta adresi</label><input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="160" placeholder="ornek@eposta.com" required></div>
+<div class="field"><label for="contactTopic">Konu</label><select id="contactTopic" name="Konu" required><option value="" selected disabled>Konu seçin</option><option>Genel görüş</option><option>Hata bildirimi</option><option>Yeni araç önerisi</option><option>İş birliği</option><option>Diğer</option></select></div>
+<div class="field"><label for="contactMessage">Mesajın</label><textarea id="contactMessage" name="message" minlength="10" maxlength="5000" placeholder="Mesajını buraya yaz..." required></textarea></div>
+<button class="contact-submit" id="contactSubmit" type="submit">Mesajı gönder</button><p class="form-status" id="contactStatus" role="status" aria-live="polite">Mesajların Web3Forms üzerinden iletilir.</p></form></div></section></main>
+<footer class="footer"><div class="container footer-content"><a href="index.html" class="logo"><span class="logo-icon">P</span>Pratik<span>Cep</span></a><nav class="footer-links"><a href="iletisim.html">İletişim</a><a href="gizlilik.html">Gizlilik</a></nav><p>© 2026 PratikCep. Tüm hakları saklıdır.</p></div></footer>
+<script src="script.js" defer></script><script>
+document.getElementById('contactForm')?.addEventListener('submit',async function(event){event.preventDefault();const form=this,button=document.getElementById('contactSubmit'),status=document.getElementById('contactStatus');if(!form.reportValidity())return;
+button.disabled=true;button.textContent='Gönderiliyor…';status.className='form-status';status.textContent='Mesajın gönderiliyor…';
+try{const response=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.message||'Mesaj gönderilemedi.');
+form.reset();status.className='form-status success';status.textContent='Mesajın başarıyla gönderildi. Bize ulaştığın için teşekkür ederiz.';}
+catch(error){console.error('[PratikCep İletişim]',error);status.className='form-status error';status.textContent='Mesaj gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.';}
+finally{button.disabled=false;button.textContent='Mesajı gönder';}});
+</script></body></html>
