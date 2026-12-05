@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarih Hesaplama - PratikCep</title>
+<meta name="description" content="İki tarih arasındaki gün sayısını bulun veya bir tarihe gün ekleyip çıkarın.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pratikcep.com.tr/tarih-hesaplama">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PratikCep">
+<meta property="og:title" content="Tarih Hesaplama - PratikCep"><meta property="og:description" content="İki tarih arasındaki gün sayısını bulun veya bir tarihe gün ekleyip çıkarın.">
+<meta property="og:url" content="https://pratikcep.com.tr/tarih-hesaplama">
+<link rel="stylesheet" href="style.css">
+<style>
+.tool-wrap{max-width:760px;margin:38px auto 70px;padding:clamp(20px,4vw,34px);background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+.tool-wrap h1{font-size:clamp(25px,5vw,34px);color:var(--text);letter-spacing:-1px}.tool-intro{color:var(--muted);margin:9px 0 26px;line-height:1.7;font-size:14px}
+.field{display:grid;gap:8px;margin:16px 0}.field label{font-weight:700;font-size:13px;color:var(--text)}.field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font:inherit;min-width:0}
+.field textarea{min-height:190px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{border:0;border-radius:11px;background:var(--primary);color:white;padding:12px 18px;font-weight:750;cursor:pointer}.action.secondary{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.result{margin-top:20px;padding:18px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);line-height:1.7}.result strong{color:var(--primary)}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
+@media(max-width:540px){.tool-wrap{margin:22px auto 45px;padding:19px}.actions .action{flex:1}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container navbar">
+<a href="index.html" class="logo"><span class="logo-icon">P</span>Pratik<span>Cep</span></a>
+<nav class="nav-links" aria-label="Ana menü"><a href="index.html">Ana Sayfa</a><a href="index.html#araclar">Araçlar</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="Temayı değiştir">☾</button>
+</div></header>
+<main class="container"><section class="tool-wrap"><h1>Tarih Hesaplama</h1><p class="tool-intro">İki tarih arasındaki süreyi hesaplayın ya da başlangıç tarihine gün ekleyip çıkarın. Hesaplama cihazınızda yapılır.</p>
+<div class="field"><label for="start">Başlangıç tarihi</label><input id="start" type="date"></div><div class="field"><label for="end">Bitiş tarihi</label><input id="end" type="date"></div><div class="result" id="difference" aria-live="polite">İki tarih seçtiğinizde aradaki gün sayısı burada görünür.</div><hr style="border:0;border-top:1px solid var(--border);margin:25px 0"><h2 style="font-size:19px;color:var(--text)">Tarihe gün ekle veya çıkar</h2><div class="field"><label for="base">Tarih</label><input id="base" type="date"></div><div class="field"><label for="days">Eklenecek / çıkarılacak gün</label><input id="days" type="number" value="30"></div><button class="action" id="addBtn" type="button">Tarihi hesapla</button><div class="result" id="added" aria-live="polite">Sonuç burada gösterilir.</div>
+</section></main>
+<script src="script.js" defer></script>
+<script>(()=>{const $=id=>document.getElementById(id);const fmt=d=>new Intl.DateTimeFormat('tr-TR',{day:'2-digit',month:'long',year:'numeric'}).format(d);const diff=()=>{if(!$('start').value||!$('end').value){$('difference').textContent='Lütfen iki tarihi de seçin.';return;}const a=new Date($('start').value+'T12:00:00'),b=new Date($('end').value+'T12:00:00');$('difference').innerHTML='<strong>'+Math.abs(Math.round((b-a)/86400000)).toLocaleString('tr-TR')+' gün</strong> (başlangıç ve bitiş günleri arasındaki fark)';};['start','end'].forEach(id=>$(id).addEventListener('change',diff));$('addBtn').addEventListener('click',()=>{if(!$('base').value||$('days').value===''){$('added').textContent='Lütfen tarih ve gün sayısı girin.';return;}const d=new Date($('base').value+'T12:00:00');d.setDate(d.getDate()+Number($('days').value));$('added').innerHTML='<strong>'+fmt(d)+'</strong>';});})();</script>
+</body></html>
