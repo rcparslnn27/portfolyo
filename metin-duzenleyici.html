@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metin Düzenleyici - PratikCep</title>
+<meta name="description" content="Metni büyük harfe, küçük harfe veya başlık biçimine dönüştürün; boşlukları ve satırları düzenleyin.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pratikcep.com.tr/metin-duzenleyici">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PratikCep">
+<meta property="og:title" content="Metin Düzenleyici - PratikCep"><meta property="og:description" content="Metni büyük harfe, küçük harfe veya başlık biçimine dönüştürün; boşlukları ve satırları düzenleyin.">
+<meta property="og:url" content="https://pratikcep.com.tr/metin-duzenleyici">
+<link rel="stylesheet" href="style.css">
+<style>
+.tool-wrap{max-width:760px;margin:38px auto 70px;padding:clamp(20px,4vw,34px);background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+.tool-wrap h1{font-size:clamp(25px,5vw,34px);color:var(--text);letter-spacing:-1px}.tool-intro{color:var(--muted);margin:9px 0 26px;line-height:1.7;font-size:14px}
+.field{display:grid;gap:8px;margin:16px 0}.field label{font-weight:700;font-size:13px;color:var(--text)}.field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font:inherit;min-width:0}
+.field textarea{min-height:190px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{border:0;border-radius:11px;background:var(--primary);color:white;padding:12px 18px;font-weight:750;cursor:pointer}.action.secondary{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.result{margin-top:20px;padding:18px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);line-height:1.7}.result strong{color:var(--primary)}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
+@media(max-width:540px){.tool-wrap{margin:22px auto 45px;padding:19px}.actions .action{flex:1}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container navbar">
+<a href="index.html" class="logo"><span class="logo-icon">P</span>Pratik<span>Cep</span></a>
+<nav class="nav-links" aria-label="Ana menü"><a href="index.html">Ana Sayfa</a><a href="index.html#araclar">Araçlar</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="Temayı değiştir">☾</button>
+</div></header>
+<main class="container"><section class="tool-wrap"><h1>Metin Düzenleyici</h1><p class="tool-intro">Metninizi yazın veya yapıştırın. Harf biçimini değiştirin, gereksiz boşlukları temizleyin ve sonucu kopyalayın. Metin sunucuya gönderilmez.</p>
+<div class="field"><label for="source">Düzenlenecek metin</label><textarea id="source" placeholder="Metninizi buraya yazın veya yapıştırın..."></textarea></div><div class="actions"><button class="action" data-mode="upper">BÜYÜK HARF</button><button class="action" data-mode="lower">küçük harf</button><button class="action" data-mode="title">Başlık Biçimi</button><button class="action secondary" data-mode="trim">Boşlukları temizle</button><button class="action secondary" data-mode="lines">Boş satırları kaldır</button></div><div class="field"><label for="output">Sonuç</label><textarea id="output" readonly placeholder="Düzenlenmiş metin burada görünür..."></textarea></div><div class="actions"><button class="action" id="copy" type="button">Sonucu kopyala</button><button class="action secondary" id="clear" type="button">Temizle</button></div><p class="hint" id="status" aria-live="polite">İşlemler tarayıcınızda gerçekleştirilir.</p>
+</section></main>
+<script src="script.js" defer></script>
+<script>(()=>{const s=document.getElementById('source'),o=document.getElementById('output'),status=document.getElementById('status');document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const v=s.value;let r=v;switch(b.dataset.mode){case'upper':r=v.toLocaleUpperCase('tr-TR');break;case'lower':r=v.toLocaleLowerCase('tr-TR');break;case'title':r=v.toLocaleLowerCase('tr-TR').replace(/(^|[\\s.!?])([\\p{L}])/gu,(_,a,c)=>a+c.toLocaleUpperCase('tr-TR'));break;case'trim':r=v.split('\\n').map(x=>x.trim().replace(/[ \\t]+/g,' ')).join('\\n').trim();break;case'lines':r=v.split('\\n').filter(x=>x.trim()).join('\\n');break;}o.value=r;status.textContent='Metin düzenlendi.';}));document.getElementById('copy').addEventListener('click',async()=>{if(!o.value){status.textContent='Önce metin düzenleyin.';return;}try{await navigator.clipboard.writeText(o.value);status.textContent='Sonuç panoya kopyalandı.';}catch(e){o.select();status.textContent='Metni seçip kopyalayabilirsiniz.';}});document.getElementById('clear').addEventListener('click',()=>{s.value='';o.value='';status.textContent='Alanlar temizlendi.';});})();</script>
+</body></html>
