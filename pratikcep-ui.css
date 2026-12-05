@@ -1,0 +1,14 @@
+/* PratikCep shared navigation and return controls */
+.pc-nav{position:relative;display:flex;align-items:center;gap:12px;margin-left:auto}
+.pc-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border,rgba(60,50,70,.18));border-radius:13px;background:var(--surface,#fff);color:var(--text,#241d2d);cursor:pointer}
+.pc-menu-toggle svg{width:22px;height:22px}
+.pc-menu{position:absolute;right:0;top:calc(100% + 12px);z-index:1000;width:min(280px,calc(100vw - 32px));padding:10px;border:1px solid var(--border,rgba(60,50,70,.16));border-radius:16px;background:var(--card,#fffaf5);color:var(--text,#241d2d);box-shadow:0 18px 48px rgba(20,12,30,.18);display:none}
+.pc-menu.is-open{display:grid}
+.pc-menu a{padding:12px 13px;border-radius:10px;color:inherit;text-decoration:none;font-weight:650;font-size:14px}
+.pc-menu a:hover,.pc-menu a:focus-visible{background:var(--primary-light,#eee5fa);color:var(--primary,#4169e1)}
+.pc-home-return{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 16px;margin:18px 0 8px;border:1px solid var(--border,rgba(60,50,70,.18));border-radius:12px;background:var(--surface,#fff);color:var(--text,#241d2d);text-decoration:none;font-size:14px;font-weight:750;transition:transform .18s,border-color .18s}
+.pc-home-return:hover{transform:translateY(-2px);border-color:var(--primary,#4169e1)}
+.pc-home-return svg{width:18px;height:18px;flex:none}
+.pc-menu-backdrop{position:fixed;inset:0;z-index:999;display:none;background:rgba(14,10,20,.22)}
+.pc-menu-backdrop.is-open{display:block}
+@media(max-width:640px){.pc-nav{gap:8px}.pc-menu-toggle{width:42px;height:42px}.pc-home-return{width:100%;margin:14px 0 8px}.header .container,.navbar{gap:10px}}
