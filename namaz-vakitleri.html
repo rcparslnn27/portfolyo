@@ -259,7 +259,7 @@
     $('choices').textContent = '';
     say('Vakitler alınıyor…');
     var ts = Math.floor(Date.now() / 1000);
-    var url = 'https://api.aladhan.com/v1/timings/' + ts +
+    var date = new Date();\n    var datePath = [date.getDate(), date.getMonth() + 1, date.getFullYear()].map(function (v) { return String(v).padStart(2, '0'); }).join('-');\n    var url = 'https://api.aladhan.com/v1/timings/' + datePath +
       '?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&method=13&school=0';
     getJSON(url).then(function (d) {
       if (!d || d.code !== 200 || !d.data || !d.data.timings || !d.data.meta || !d.data.meta.timezone) throw new Error('Aladhan API returned invalid response: ' + JSON.stringify(d && {code:d.code,status:d.status}));

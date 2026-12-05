@@ -98,6 +98,7 @@
             <a href="index.html#anasayfa">Ana Sayfa</a>
             <a href="index.html#araclar">Araçlar</a>
         </nav>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Koyu temaya geç"><span aria-hidden="true">☾</span></button>
     </div>
 </header>
 
@@ -110,14 +111,15 @@
 
         <div class="form-group">
             <label for="sayi">Sayı</label>
-            <input type="number" id="sayi" class="form-control" placeholder="Örn: 500">
+            <input type="text" inputmode="decimal" id="sayi" class="form-control" placeholder="Örn: 1.250,50">
         </div>
 
         <div class="form-group">
             <label for="yuzde">Yüzde Kaçı? (%)</label>
-            <input type="number" id="yuzde" class="form-control" placeholder="Örn: 20">
+            <input type="text" inputmode="decimal" id="yuzde" class="form-control" placeholder="Örn: 20">
         </div>
 
+        <div class="form-group"><label for="islem">İşlem</label><select id="islem" class="form-control"><option value="percent">Yüzde hesapla</option><option value="discount">İndirimli fiyatı bul</option></select></div>
         <button id="hesaplaBtn" class="calc-btn">Hesapla</button>
 
         <div class="result-box" id="resultBox" style="display: none;">

@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const description = card.querySelector('p')?.textContent || '';
       const keywords = card.dataset.name || '';
       const searchable = normalize([title, description, keywords].join(' '));
-      const matchesCategory = activeCategory === 'all' || category === activeCategory;
+      const matchesCategory = Boolean(query) || activeCategory === 'all' || category === activeCategory;
       const matchesQuery = !query || searchable.includes(query);
       const visible = matchesCategory && matchesQuery;
 
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let nav=navbar.querySelector('.nav-links');
     if(!nav){nav=document.createElement('nav');nav.className='nav-links';nav.setAttribute('aria-label','Ana menü');navbar.appendChild(nav);}
     [['Ana Sayfa','index.html'],['Araçlar','index.html#araclar'],['Hakkımızda','hakkimizda.html'],['İletişim','iletisim.html']].forEach(([label,href])=>{
-      if(![...nav.querySelectorAll('a')].some(a=>a.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'))){const a=document.createElement('a');a.href=href;a.textContent=label;nav.appendChild(a);}
+      if(![...sharedNav.querySelectorAll('a')].some(a=>a.textContent.trim().toLocaleLowerCase('tr-TR')===label.toLocaleLowerCase('tr-TR'))){const a=document.createElement('a');a.href=href;a.textContent=label;nav.appendChild(a);}
     });
     let toggle=navbar.querySelector('.menu-toggle');
     if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.className='menu-toggle';toggle.setAttribute('aria-label','Menüyü aç');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';const theme=navbar.querySelector('#themeToggle,#theme');if(theme)navbar.insertBefore(toggle,theme);else navbar.appendChild(toggle);
@@ -101,13 +101,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   const page=location.pathname.split('/').pop()||'index.html', main=document.querySelector('main');
-  if(main&&page!=='index.html'&&!main.querySelector('.back-home')){const back=document.createElement('a');back.className='back-home';back.href='index.html';back.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Ana sayfaya dön</span>';main.insertBefore(back,main.firstChild);}
+  if(main&&page!=='index.html'&&!main.querySelector('.back-home')){const back=document.createElement('a');back.className='back-home';back.href='/';back.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg><span>Ana sayfaya dön</span>';main.insertBefore(back,main.firstChild);}
+  // Sayfalar arasında ortak menü sırası ve footer bağlantılarını tamamla.
+  const sharedNav = document.querySelector('header .nav-links');
+  if (sharedNav) {
+    const ordered = [['Ana Sayfa','/'],['Araçlar','/#araclar'],['Hakkımızda','/hakkimizda'],['İletişim','/iletisim']];
+    ordered.forEach(([label, href]) => {
+      let link = [...nav.querySelectorAll('a')].find(a => a.textContent.trim() === label);
+      if (!link) { link = document.createElement('a'); link.textContent = label; sharedNav.appendChild(link); }
+      link.setAttribute('href', href);
+    });
+    ordered.forEach(([label]) => {
+      const link = [...nav.querySelectorAll('a')].find(a => a.textContent.trim() === label);
+      if (link) nav.appendChild(link);
+    });
+  }
+  let footer = document.querySelector('footer');
+  if (!footer) { footer = document.createElement('footer'); document.body.appendChild(footer); }
+  const footerNav = document.createElement('nav');
+  footerNav.className = 'site-footer-links';
+  footerNav.setAttribute('aria-label', 'Alt menü');
+  [['İletişim','/iletisim'],['Kullanım Şartları','/kullanim-sartlari'],['Gizlilik Politikası','/gizlilik'],['Hakkımızda','/hakkimizda']].forEach(([label,href]) => {
+    if (![...footer.querySelectorAll('a')].some(a => a.textContent.trim() === label)) {
+      const link=document.createElement('a'); link.href=href; link.textContent=label; footerNav.appendChild(link);
+    }
+  });
+  if (footerNav.childElementCount) footer.appendChild(footerNav);
 
 
   // Favoriler ve son kullanılanlar: yalnızca bu tarayıcıda saklanır.
   if (toolCards.length && document.getElementById('favoriteTools')) {
     let favorites=[], recent=[];
-    try { favorites=JSON.parse(localStorage.getItem('pc-favorites')||'[]'); recent=JSON.parse(localStorage.getItem('pc-recent')||'[]'); } catch(e) {}
+    try {
+      const parsedFavorites = JSON.parse(localStorage.getItem('pc-favorites') || '[]');
+      const parsedRecent = JSON.parse(localStorage.getItem('pc-recent') || '[]');
+      const validItem = (item) => item && typeof item === 'object' &&
+        typeof item.href === 'string' && /^[a-z0-9-]+\.html$/i.test(item.href) &&
+        typeof item.title === 'string';
+      favorites = Array.isArray(parsedFavorites) ? parsedFavorites.filter(validItem).slice(0, 50) : [];
+      recent = Array.isArray(parsedRecent) ? parsedRecent.filter(validItem).slice(0, 8) : [];
+    } catch(e) { favorites = []; recent = []; }
     toolCards.forEach(card=>{
       const wrap=document.createElement('div'); wrap.className='tool-card-wrap';
       card.parentNode.insertBefore(wrap,card); wrap.appendChild(card);
