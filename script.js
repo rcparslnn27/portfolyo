@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const description = card.querySelector('p')?.textContent || '';
       const keywords = card.dataset.name || '';
       const searchable = normalize([title, description, keywords].join(' '));
-      const matchesCategory = activeCategory === 'all' || category === activeCategory;
+      const matchesCategory = Boolean(query) || activeCategory === 'all' || category === activeCategory;
       const matchesQuery = !query || searchable.includes(query);
       const visible = matchesCategory && matchesQuery;
 
@@ -107,7 +107,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // Favoriler ve son kullanılanlar: yalnızca bu tarayıcıda saklanır.
   if (toolCards.length && document.getElementById('favoriteTools')) {
     let favorites=[], recent=[];
-    try { favorites=JSON.parse(localStorage.getItem('pc-favorites')||'[]'); recent=JSON.parse(localStorage.getItem('pc-recent')||'[]'); } catch(e) {}
+    try {
+      const parsedFavorites = JSON.parse(localStorage.getItem('pc-favorites') || '[]');
+      const parsedRecent = JSON.parse(localStorage.getItem('pc-recent') || '[]');
+      const validItem = (item) => item && typeof item === 'object' &&
+        typeof item.href === 'string' && /^[a-z0-9-]+\.html$/i.test(item.href) &&
+        typeof item.title === 'string';
+      favorites = Array.isArray(parsedFavorites) ? parsedFavorites.filter(validItem).slice(0, 50) : [];
+      recent = Array.isArray(parsedRecent) ? parsedRecent.filter(validItem).slice(0, 8) : [];
+    } catch(e) { favorites = []; recent = []; }
     toolCards.forEach(card=>{
       const wrap=document.createElement('div'); wrap.className='tool-card-wrap';
       card.parentNode.insertBefore(wrap,card); wrap.appendChild(card);
