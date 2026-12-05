@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const API_KEY = "66084a2ed26206677c6eb72f52220236";
+  const UPLOAD_ENDPOINT = "https://pratikcep-imgbb.denemem2700.workers.dev";
 
   const ids = ["alan", "dosya", "onizleme", "yukle", "durum", "sonuc", "link", "kopyala"];
   const el = {};
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.append("image", secilenDosya);
 
     try {
-      const res = await fetch("https://api.imgbb.com/1/upload?key=" + API_KEY, {
+      const res = await fetch(UPLOAD_ENDPOINT, {
         method: "POST",
         body: form,
       });
