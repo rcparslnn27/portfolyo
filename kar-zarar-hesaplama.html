@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kâr Zarar Hesaplama - PratikCep</title>
+<meta name="description" content="Ürün alış ve satış fiyatına göre kârı, zararı ve kâr marjını hesaplayın.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pratikcep.com.tr/kar-zarar-hesaplama">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PratikCep">
+<meta property="og:title" content="Kâr Zarar Hesaplama - PratikCep"><meta property="og:description" content="Ürün alış ve satış fiyatına göre kârı, zararı ve kâr marjını hesaplayın.">
+<meta property="og:url" content="https://pratikcep.com.tr/kar-zarar-hesaplama">
+<link rel="stylesheet" href="style.css">
+<style>
+.tool-wrap{max-width:760px;margin:38px auto 70px;padding:clamp(20px,4vw,34px);background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+.tool-wrap h1{font-size:clamp(25px,5vw,34px);color:var(--text);letter-spacing:-1px}.tool-intro{color:var(--muted);margin:9px 0 26px;line-height:1.7;font-size:14px}
+.field{display:grid;gap:8px;margin:16px 0}.field label{font-weight:700;font-size:13px;color:var(--text)}.field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font:inherit;min-width:0}
+.field textarea{min-height:190px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{border:0;border-radius:11px;background:var(--primary);color:white;padding:12px 18px;font-weight:750;cursor:pointer}.action.secondary{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.result{margin-top:20px;padding:18px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);line-height:1.7}.result strong{color:var(--primary)}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
+@media(max-width:540px){.tool-wrap{margin:22px auto 45px;padding:19px}.actions .action{flex:1}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container navbar">
+<a href="index.html" class="logo"><span class="logo-icon">P</span>Pratik<span>Cep</span></a>
+<nav class="nav-links" aria-label="Ana menü"><a href="index.html">Ana Sayfa</a><a href="index.html#araclar">Araçlar</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></nav>
+<button id="themeToggle" class="theme-btn" type="button" aria-label="Temayı değiştir">☾</button>
+</div></header>
+<main class="container"><section class="tool-wrap"><h1>Kâr Zarar Hesaplama</h1><p class="tool-intro">Alış maliyetinizi ve satış fiyatınızı girin. Ürün başına kâr veya zarar tutarını ve satış fiyatı üzerinden kâr marjını görün.</p>
+<div class="field"><label for="cost">Alış / toplam maliyet (₺)</label><input id="cost" type="number" min="0" step="0.01" placeholder="Örn. 250"></div><div class="field"><label for="sale">Satış fiyatı (₺)</label><input id="sale" type="number" min="0" step="0.01" placeholder="Örn. 375"></div><div class="field"><label for="quantity">Ürün adedi</label><input id="quantity" type="number" min="1" step="1" value="1"></div><button class="action" id="calc" type="button">Hesapla</button><div class="result" id="result" aria-live="polite">Sonuç hesaplandığında burada gösterilir.</div><p class="hint">Bu araç girilen maliyet ve satış fiyatına göre basit kâr/zarar hesabı yapar. Vergi, komisyon, kargo ve diğer ek giderleri ayrıca maliyete dahil etmeniz gerekir.</p>
+</section></main>
+<script src="script.js" defer></script>
+<script>(()=>{const $=id=>document.getElementById(id),money=n=>n.toLocaleString('tr-TR',{style:'currency',currency:'TRY'});$('calc').addEventListener('click',()=>{const c=Number($('cost').value),s=Number($('sale').value),q=Number($('quantity').value);if($('cost').value===''||$('sale').value===''||!Number.isFinite(c)||!Number.isFinite(s)||c<0||s<0||!Number.isInteger(q)||q<1){$('result').textContent='Lütfen geçerli ve sıfırdan küçük olmayan tutarlar ile en az 1 adet girin.';return;}const totalCost=c*q,totalSale=s*q,profit=totalSale-totalCost,margin=totalSale?profit/totalSale*100:0,unit=s-c;$('result').innerHTML='<div>Toplam maliyet: <strong>'+money(totalCost)+'</strong></div><div>Toplam satış: <strong>'+money(totalSale)+'</strong></div><div>Ürün başına sonuç: <strong>'+money(unit)+'</strong></div><div>Toplam '+(profit>=0?'kâr':'zarar')+': <strong>'+money(Math.abs(profit))+'</strong></div><div>Kâr marjı: <strong>'+margin.toLocaleString('tr-TR',{maximumFractionDigits:2})+'%</strong></div>';});})();</script>
+</body></html>
