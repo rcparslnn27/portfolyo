@@ -224,3 +224,9 @@ main { min-width:0; }
 .personal-list a{display:inline-flex;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);text-decoration:none;font-size:12px;font-weight:650}
 .personal-list>span{font-size:12px;color:var(--muted)}
 @media(max-width:620px){.personal-tools{grid-template-columns:1fr}.favorite-toggle{right:10px;top:10px}}
+
+/* Erişilebilir odak göstergeleri ve ortak alt menü */
+:where(a,button,input,select,textarea):focus-visible{outline:3px solid var(--primary,#6b55c7);outline-offset:3px}
+.site-footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:18px 16px}
+.site-footer-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.site-footer-links{gap:12px 16px;font-size:.9rem}}
